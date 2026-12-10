@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Materials | CodeSpace{% endblock %}
+
+{% block content %}
+
+<header class="header">
+    <div>
+        <p class="subtitle">LEARNING RESOURCES</p>
+        <h1>Study Materials 📚</h1>
+        <p class="description">
+            Your personal programming knowledge base.
+        </p>
+    </div>
+</header>
+
+<section class="section">
+
+    <div class="section-heading">
+        <h2>All materials</h2>
+        <p>{{ materials|length }} learning resources available</p>
+    </div>
+
+    <div class="materials-grid">
+
+        {% for material in materials %}
+
+        <article class="material-card">
+
+            <div class="material-top">
+                <span class="material-category">
+                    {{ material.category }}
+                </span>
+
+                <span class="material-type">
+                    {{ material.type }}
+                </span>
+            </div>
+
+            <h3>{{ material.title }}</h3>
+
+            <p>{{ material.description }}</p>
+
+            <a href="{{ material.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open resource →
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

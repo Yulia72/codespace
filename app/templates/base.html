@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CodeSpace{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span>CodeSpace</span>
+        </div>
+
+        <div class="menu-title">MENU</div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('main.index') }}"
+               class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('main.lessons') }}"
+               class="nav-link {% if request.endpoint == 'main.lessons' %}active{% endif %}">
+                <span>▤</span> Lessons
+            </a>
+
+            <a href="{{ url_for('main.materials') }}"
+               class="nav-link {% if request.endpoint == 'main.materials' %}active{% endif %}">
+                <span>▣</span> Materials
+            </a>
+
+            <a href="{{ url_for('main.homework') }}"
+               class="nav-link {% if request.endpoint == 'main.homework' %}active{% endif %}">
+                <span>⌨</span> Homework
+            </a>
+
+            <a href="{{ url_for('main.git_cheatsheet') }}"
+               class="nav-link {% if request.endpoint == 'main.git_cheatsheet' %}active{% endif %}">
+                <span>⌘</span> Git Cheatsheet
+            </a>
+
+        </nav>
+
+<div class="sidebar-auth">
+
+    {% if current_user.is_authenticated %}
+
+        <div class="user-info">
+            <span class="user-name">
+                {{ current_user.display_name }}
+            </span>
+
+            <span class="user-role">
+                {{ current_user.role }}
+            </span>
+        </div>
+
+        {% if current_user.role == "admin" %}
+            <a href="{{ url_for('main.create_student') }}"
+               class="auth-button">
+                + Створити учня
+            </a>
+        {% endif %}
+
+        <a href="{{ url_for('main.logout') }}"
+           class="auth-button logout-button">
+            Вийти
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('main.login') }}"
+           class="auth-button login-button">
+            Увійти
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+        <div class="sidebar-bottom">
+            <div class="student-card">
+                {% if current_user.is_authenticated %}
+    <div class="profile">
+        <div class="profile-avatar">
+            {{ current_user.username[0]|upper }}
+        </div>
+
+        <div class="profile-info">
+            <span>{{ current_user.username }}</span>
+            <small>{{ current_user.role }}</small>
+        </div>
+    </div>
+{% endif %}
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

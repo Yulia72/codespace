@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Lessons | CodeSpace{% endblock %}
+
+{% block content %}
+
+<header class="header">
+    <div>
+        <p class="subtitle">LEARNING CENTER</p>
+        <h1>Video Lessons 🎬</h1>
+        <p class="description">
+            Watch lessons and improve your programming skills.
+        </p>
+    </div>
+</header>
+
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Available lessons</h2>
+        <p>{{ lessons|length }} lessons available</p>
+    </div>
+
+    <div class="lessons-list">
+
+        {% for lesson in lessons %}
+
+        <article class="lesson-card">
+
+            <div class="lesson-info">
+
+                <span class="tag">
+                    {{ lesson.category }}
+                </span>
+
+                <h3>{{ lesson.title }}</h3>
+
+                <p>{{ lesson.description }}</p>
+
+                <a
+                    href="https://www.youtube.com/watch?v={{ lesson.video_id }}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Watch on YouTube →
+                </a>
+
+            </div>
+
+            <div class="video-container">
+
+                <iframe
+                    src="https://www.youtube.com/embed/{{ lesson.video_id }}"
+                    title="{{ lesson.title }}"
+                    frameborder="0"
+                    allowfullscreen>
+    </iframe>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

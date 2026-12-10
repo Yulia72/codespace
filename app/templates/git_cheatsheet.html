@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Git Cheatsheet | CodeSpace{% endblock %}
+
+{% block content %}
+
+<header class="header">
+    <div>
+        <p class="subtitle">DEVELOPER TOOLS</p>
+        <h1>Git Cheatsheet ⌘</h1>
+        <p class="description">Useful Git commands.</p>
+    </div>
+</header>
+
+<section class="section">
+
+    <div class="resource-card">
+        <h3>Initialize repository</h3>
+        <p>Create a new local repository.</p>
+        <code>git init</code>
+    </div>
+
+    <div class="resource-card">
+        <h3>Stage changes</h3>
+        <p>Add all changes to the staging area.</p>
+        <code>git add .</code>
+    </div>
+
+    <div class="resource-card">
+        <h3>Create commit</h3>
+        <p>Save your changes.</p>
+        <code>git commit -m "Initial commit"</code>
+    </div>
+
+    <div class="resource-card">
+        <h3>Push changes</h3>
+        <p>Upload changes to remote repository.</p>
+        <code>git push</code>
+    </div>
+
+</section>
+
+{% endblock %}

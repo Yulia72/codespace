@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CodeSpace{% endblock %}
+
+{% block content %}
+
+<header class="header">
+    <div>
+        <p class="subtitle">STUDENT PORTAL</p>
+        {% if current_user.is_authenticated %}
+    <h1>Welcome back, {{ current_user.display_name }}!</h1>
+{% else %}
+    <h1>Welcome to CodeSpace!</h1>
+{% endif %}
+        <p class="description">
+            Ready to learn something new today?
+        </p>
+    </div>
+
+    <div class="header-date">
+        📅 Learning space
+    </div>
+</header>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <span class="stat-icon blue">📚</span>
+        <p>Lessons</p>
+        <h2>01</h2>
+        <small>Available lessons</small>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon purple">📝</span>
+        <p>Homework</p>
+        <h2>00</h2>
+        <small>Pending assignments</small>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon green">💻</span>
+        <p>Materials</p>
+        <h2>05</h2>
+        <small>Learning resources</small>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Learning resources</h2>
+        <p>Everything you need to improve your skills.</p>
+    </div>
+
+    <div class="resource-grid">
+
+        <div class="resource-card">
+            <div class="resource-icon blue">▶</div>
+            <h3>Video lessons</h3>
+            <p>Watch recorded lessons.</p>
+            <a href="{{ url_for('main.lessons') }}">
+                Explore lessons →
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon purple">▤</div>
+            <h3>Study materials</h3>
+            <p>Notes and useful resources.</p>
+            <a href="{{ url_for('main.materials') }}">
+                Open materials →
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon green">&lt;/&gt;</div>
+            <h3>Homework</h3>
+            <p>Complete your assignments.</p>
+            <a href="{{ url_for('main.homework') }}">
+                View homework →
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon orange">⌘</div>
+            <h3>Git Cheatsheet</h3>
+            <p>Useful Git commands.</p>
+            <a href="{{ url_for('main.git_cheatsheet') }}">
+                Learn commands →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

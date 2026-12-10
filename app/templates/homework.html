@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Homework | CodeSpace{% endblock %}
+
+{% block content %}
+
+<header class="header">
+    <div>
+        <p class="subtitle">PRACTICE CENTER</p>
+        <h1>Homework 📝</h1>
+        <p class="description">
+            Complete your assignments and submit your work.
+        </p>
+    </div>
+</header>
+
+<section class="section">
+
+    <div class="resource-card">
+
+        <span class="tag">CURRENT ASSIGNMENT</span>
+
+        <h2>Git & GitHub Practice</h2>
+
+        <p>
+            Create a repository, add your project
+            and upload it to GitHub.
+        </p>
+
+        <div class="upload-area">
+
+            <h3>Submit your homework</h3>
+
+            <form
+                action="{{ url_for('main.homework') }}"
+                method="POST"
+                enctype="multipart/form-data">
+
+                <label for="file">
+                    Select your project file:
+                </label>
+
+                <input
+                    type="file"
+                    id="file"
+                    name="file"
+                    accept=".py,.html,.css,.js,.zip"
+                    required>
+
+                <button type="submit" class="submit-button">
+                    Submit homework
+                </button>
+
+            </form>
+
+            <p class="upload-hint">
+                Allowed formats: PY, HTML, CSS, JS, ZIP.
+                Maximum size: 10 MB.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+{% endblock %}

@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Student | CodeSpace{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    {% if activation_url %}
+
+        <h1>Student Account Created!</h1>
+
+        <p>
+            Акаунт для {{ created_name }} успішно створено.
+        </p>
+
+        <p>Посилання для встановлення пароля:</p>
+
+        <div class="activation-link">
+            <a href="{{ activation_url }}">
+                Активувати акаунт
+            </a>
+        </div>
+
+        <p class="form-hint">
+            Посилання дійсне протягом 24 годин.
+            Поки що це тестовий режим — на пошту воно ще не надсилається.
+        </p>
+
+    {% else %}
+
+        <h1>Create Student Account</h1>
+
+        <p>Створення нового облікового запису учня</p>
+
+        <form method="POST"
+              action="{{ url_for('main.create_student') }}">
+
+            <div>
+                <label for="display_name">Ім'я учня</label>
+                <input
+                    type="text"
+                    id="display_name"
+                    name="display_name"
+                    placeholder="Наприклад, Mark"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="email">Gmail учня</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="student@gmail.com"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+</div>
+
+{% endblock %}

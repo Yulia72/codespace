@@ -1,0 +1,40 @@
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploaded homework files
+app/uploads/*
+!app/uploads/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+# Local maintenance scripts
+create_admin.py
+check_bd.py
+check_users.py
+reset_db.py

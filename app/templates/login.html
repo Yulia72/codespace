@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container">
+    <h1>Welcome to CodeSpace</h1>
+    <p>Увійдіть до свого навчального кабінету</p>
+
+    <form method="POST" action="{{ url_for('main.login') }}">
+        <div>
+            <label for="username">Gmail</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="password">Пароль</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+        </div>
+
+        <button type="submit">Увійти</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+</div>
+{% endblock %}
